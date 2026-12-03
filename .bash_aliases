@@ -127,7 +127,7 @@ sv () { sp | nd ssvncviewer -autopass -bgr233 -encodings zrle $@; }
 sx () { sudo x11vnc -q -display :0 -usepw -auth /run/lightdm/root/:0 $@; }
 ta () { n1 tmux attach -d; }
 tb () { tp $1 | cb; }
-td () { d=$(($(date +%s -d "$2") - $(date +%s -d "$1"))); echo "$(($d / 86400))d"; }
+td () { echo $((($(date +%s -d "$2") - $(date +%s -d "$1")) / 86400)); }
 tg () { find ~/trash/ -name '*.idx' | sort -r | xargs grep -i "$1" | sed 's/idx:/tar /' | while read t a; do x=$(tar -OPx -f $t "$a" | head -${3:-25} | tr -d '\0'); grep -iq "$2" <<< $x && echo -e "$(ll $t) $a\n$x\n" && sleep 5; done; }
 tl () { for i in $(ls -t ${2:-/tmp}/$1*.log); do le $i; read -p $i; done; }
 tt () { cd ~/tmp${1:+-x} && ll; }
